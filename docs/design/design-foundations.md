@@ -133,7 +133,7 @@ What the CRD interview should know about who it's talking to.
 - **Role**: product designer with some design system experience. Explain the kit's own terms;
   skip the basics.
 - **Platforms**: web.
-- **First component**: Counter input, `tier: core`, `composition: basic`. The number field and
+- **First component**: Counter input, `tier: core`, `composition: basic`. The value and
   the minus and plus buttons are its own parts, not instances of other components.
 - **How to challenge**: direct and brisk. Say plainly where you disagree, explain when asked,
   and always ask for the reason behind a decision.

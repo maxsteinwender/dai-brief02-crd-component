@@ -17,7 +17,7 @@ if that differs.
 
 | Term | Means | Also called |
 |---|---|---|
-| Counter input | A number field with a minus and a plus button that step the value down and up. Not the navigation Stepper, which shows progress through steps | Number input, stepper, quantity input |
+| Counter input | A field that shows a number and changes it only through a minus and a plus button; nothing is typed. Not the navigation Stepper, which shows progress through steps | Number input, stepper, quantity input |
 
 # Part 2 · Kit terms
 
