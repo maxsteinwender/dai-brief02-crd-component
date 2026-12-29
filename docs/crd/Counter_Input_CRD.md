@@ -1,7 +1,7 @@
 ---
-id: stepper
-name: Stepper
-version: 0.2.3
+id: counter-input
+name: Counter input
+version: 0.2.4
 format: 2
 lifecycle: active
 tier: core
@@ -20,7 +20,7 @@ related_crds:
 last_updated: 2026-12-29
 ---
 
-# CRD: Stepper
+# CRD: Counter input
 
 ---
 
@@ -39,7 +39,7 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * Exact or large values, such as prices, exact measurements or years: use Text input
 * Numbers nobody calculates with, such as phone, card or order numbers: use Text input
 * An approximate value from a wide range, such as volume: use Slider
-* Progress through steps, such as step 2 of 4: use Progress steps
+* Progress through steps, such as step 2 of 4: use Stepper
 
 ## Anatomy
 
@@ -74,8 +74,8 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * S2: The minus button is disabled when the value can't go lower.
 * S3: The plus button is disabled when the value can't go higher.
 * S4: A button disabled at a limit still shows focus when it has it.
-* S5: When the whole stepper is disabled, the label, container, value and buttons look disabled; the unit and helper text look the same as before.
-* S6: When the whole stepper is disabled, the value can't change.
+* S5: When the whole counter input is disabled, the label, container, value and buttons look disabled; the unit and helper text look the same as before.
+* S6: When the whole counter input is disabled, the value can't change.
 * S7: In read-only, only the minus and plus buttons look disabled.
 * S8: In read-only, the value can't change.
 
@@ -101,13 +101,13 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 
 ## Accessibility
 
-* A1: The minus and plus buttons are separate tab stops, including at a limit, unless the stepper is disabled or read-only.
+* A1: The minus and plus buttons are separate tab stops, including at a limit, unless the counter input is disabled or read-only.
 * A2: The value is not focusable.
 * A3: When the value changes, the new value and unit are announced politely (`aria-live="polite"`), without the label.
 * A4: The value and unit describe the minus and plus buttons (`aria-describedby`), so the current value is heard on focus.
 * A5: A button disabled at a limit sets `aria-disabled="true"` instead of the native `disabled`, so it keeps focus.
 * A6: Pressing a button disabled at a limit does nothing.
-* A7: When the stepper is disabled or read-only, the minus and plus buttons use the native `disabled`, so Tab skips them.
+* A7: When the counter input is disabled or read-only, the minus and plus buttons use the native `disabled`, so Tab skips them.
 * A8: The label names a `role="group"` around the container, as there is no native input to attach it to.
 * A9: The helper text describes the same group (`aria-describedby`).
 
@@ -159,23 +159,23 @@ The width in Figma is an example and not bound to a token, because code calculat
 | Show unit | Boolean | true | | |
 | Helper text | Text | Helper text | | |
 | Show helper text | Boolean | true | | |
-| state, on the minus and plus buttons | Variant | default | default, hover, pressed, focus, disabled, disabled-focus | Select the button inside the stepper to change it |
+| state, on the minus and plus buttons | Variant | default | default, hover, pressed, focus, disabled, disabled-focus | Select the button inside the counter input to change it |
 
 ## Design decisions
 
-* 2026-12-29: Optional unit, because one form can hold several steppers with different units.
+* 2026-12-29: Optional unit, because one form can hold several counters with different units.
 * 2026-12-29: Decimal steps (F10), because units make quantities like half a kilo normal.
-* 2026-12-29: Read-only keeps the buttons visible (S7), so it's still recognisable as a stepper that is locked for now.
+* 2026-12-29: Read-only keeps the buttons visible (S7), so it's still recognisable as a counter that is locked for now.
 * 2026-12-29: The value slides (B6, B7), to show the direction of the change.
 * 2026-12-29: Fixed container width (B5), so the plus button stays under the pointer during quick clicks.
 * 2026-12-29: The maximum has a default (F7), so the component works without setting a limit first.
 * 2026-12-29: Read-only buttons are skipped by Tab (A7), so long forms have no stops that do nothing.
 * 2026-12-29: An out-of-range value moves to the nearest limit (F9), because the component prevents errors instead of reporting them.
 * 2026-12-29: The unit has singular and plural forms (C5), so it always reads correctly, also when announced.
-* 2026-12-29: New `input` set in the Component token tier, so steppers match later form fields; the existing `control` set is built around checked and unchecked.
+* 2026-12-29: New `input` set in the Component token tier, so counters match later form fields; the existing `control` set is built around checked and unchecked.
 * 2026-12-29: The value and unit use a font with equally wide digits, so the number stays calm while counting.
 * 2026-12-29: The old value slides out along with the new one (B6, B7), so the change reads like a counter wheel.
-* 2026-12-29: Named Stepper, a common name for this control, for example on iOS.
+* 2026-12-29: The minus button is red and the plus button green, each with its own tokens, so the colour shows the direction: red for less, green for more. The icons say the same without colour.
 * 2026-12-29: The helper text stays readable when disabled (S5), because it often says why.
 
 ---
@@ -204,7 +204,7 @@ The width in Figma is an example and not bound to a token, because code calculat
 
 * Set a starting value most people would pick, such as 1 ticket instead of 0.
 * Choose a starting value and limits that the step reaches exactly, or people can't get to the limit (F12).
-* If a limit can change while the page is open, explain the change next to the stepper: the value moves on its own (F9).
+* If a limit can change while the page is open, explain the change next to the counter input: the value moves on its own (F9).
 
 **Content:**
 
