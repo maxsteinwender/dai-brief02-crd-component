@@ -59,14 +59,14 @@ Lowercase, `/`-separated. The patterns and code syntax: `token_conventions` § S
 
 ## Text styles
 
-`Display`, `Heading lg|md|sm`, `Body lg|md|sm`, `Label md|sm`, `Caption`, `Overline`.
+`Display`, `Heading lg|md|sm`, `Body lg|md|sm`, `Label md|sm`, `Caption`, `Overline`, `Mono md`.
 
 - Font family and weight bind to Semantic `font/family/*` and `font/weight/*`: `Display` and
-  `Heading lg|md` use `font/family/display`, the rest `font/family/body`. **Never pick a font by
-  hand.**
+  `Heading lg|md` use `font/family/display`, `Mono md` uses `font/family/mono`, the rest
+  `font/family/body`. **Never pick a font by hand.**
 - Size and line height are fixed numbers, not variables.
 - `Overline` uppercases via `textCase`. Type its text in sentence case.
-- No monospace style.
+- `Mono md` is for numbers that change in place: its digits are equally wide, so nothing jumps.
 
 ## Spacing
 
