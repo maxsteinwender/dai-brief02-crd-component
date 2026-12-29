@@ -126,6 +126,18 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+What the CRD interview should know about who it's talking to.
+
+- **Role**: product designer with some design system experience. Explain the kit's own terms;
+  skip the basics.
+- **Platforms**: web.
+- **First component**: Counter input, `tier: core`, `composition: basic`. The number field and
+  the minus and plus buttons are its own parts, not instances of other components.
+- **How to challenge**: direct and brisk. Say plainly where you disagree, explain when asked,
+  and always ask for the reason behind a decision.
+
 ---
 
 # Part 2 · Working in Figma

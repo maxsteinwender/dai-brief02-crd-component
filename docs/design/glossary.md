@@ -17,7 +17,7 @@ if that differs.
 
 | Term | Means | Also called |
 |---|---|---|
-| *Example (Acme):* Shelf | The horizontal scrolling row of cards on a home screen | `Carousel` in the code |
+| Counter input | A number field with a minus and a plus button that step the value down and up. Not the navigation Stepper, which shows progress through steps | Number input, stepper, quantity input |
 
 # Part 2 · Kit terms
 
