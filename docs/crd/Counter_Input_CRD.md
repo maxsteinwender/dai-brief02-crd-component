@@ -1,7 +1,7 @@
 ---
 id: counter-input
 name: Counter input
-version: 0.4.0
+version: 1.0.0
 format: 2
 lifecycle: active
 tier: core
