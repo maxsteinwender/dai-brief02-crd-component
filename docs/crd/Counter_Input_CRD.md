@@ -1,18 +1,18 @@
 ---
 id: counter-input
 name: Counter input
-version: 0.2.1
+version: 0.2.2
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/Ax7dc182ta7Tu8msnNSpwV/CRD-DS-workflow-starter?node-id=2011-110
 docs_site:
 related_crds:
   dependency: []
@@ -74,7 +74,7 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * S2: The minus button is disabled when the value can't go lower.
 * S3: The plus button is disabled when the value can't go higher.
 * S4: A button disabled at a limit still shows focus when it has it.
-* S5: When the whole counter input is disabled, every part looks disabled.
+* S5: When the whole counter input is disabled, the label, container, value and buttons look disabled; the unit and helper text look the same as before.
 * S6: When the whole counter input is disabled, the value can't change.
 * S7: In read-only, only the minus and plus buttons look disabled.
 * S8: In read-only, the value can't change.
@@ -86,8 +86,8 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * B3: Holding a button down, by pointer or keyboard, changes the value once, not repeatedly.
 * B4: The container is wide enough for the longest possible value and unit from the start.
 * B5: The container doesn't change width as the value changes.
-* B6: When the value goes up, the new value slides in upwards.
-* B7: When the value goes down, the new value slides in downwards.
+* B6: When the value goes up, the old value slides out upwards and the new value follows from below.
+* B7: When the value goes down, the old value slides out downwards and the new value follows from above.
 * B8: A new press interrupts a slide that is still running.
 * B9: Under reduced motion, the value switches without sliding.
 
@@ -141,6 +141,8 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 
 Messages from outside, such as "only 2 left", belong to the form or page around the component.
 
+The width in Figma is an example and not bound to a token, because code calculates it (B4).
+
 ---
 
 # 2 · Design specifications
@@ -149,6 +151,14 @@ Messages from outside, such as "only 2 left", belong to the form or page around 
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| state | Variant | default | default, at-minimum, at-maximum, disabled, read-only | At-minimum and at-maximum are Figma-only: code derives them from the value and the limits |
+| Label | Text | Label | | |
+| Value | Text | 1 | | |
+| Unit | Text | unit | | |
+| Show unit | Boolean | true | | |
+| Helper text | Text | Helper text | | |
+| Show helper text | Boolean | true | | |
+| state, on the minus and plus buttons | Variant | default | default, hover, pressed, focus, disabled, disabled-focus | Select the button inside the counter input to change it |
 
 ## Design decisions
 
@@ -162,6 +172,9 @@ Messages from outside, such as "only 2 left", belong to the form or page around 
 * 2026-12-29: An out-of-range value moves to the nearest limit (F9), because the component prevents errors instead of reporting them.
 * 2026-12-29: The unit has singular and plural forms (C5), so it always reads correctly, also when announced.
 * 2026-12-29: New `input` set in the Component token tier, so counters match later form fields; the existing `control` set is built around checked and unchecked.
+* 2026-12-29: The value and unit use a font with equally wide digits, so the number stays calm while counting.
+* 2026-12-29: The old value slides out along with the new one (B6, B7), so the change reads like a counter wheel.
+* 2026-12-29: The helper text stays readable when disabled (S5), because it often says why.
 
 ---
 
