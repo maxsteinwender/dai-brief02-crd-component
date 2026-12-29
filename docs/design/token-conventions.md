@@ -121,7 +121,7 @@ percentage divided by 100. Extra keys such as `alpha` on an alias, and expressio
 
 ### Fonts and focus
 
-- `font/family/{body|display}`, `font/weight/{regular|medium|semibold|bold}`.
+- `font/family/{body|display|mono}`, `font/weight/{regular|medium|semibold|bold}`.
 - `state/focus/{color|width|offset}`. The focus indicator, on every focusable control.
 
 ### Extending Semantic
