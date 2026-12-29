@@ -1,7 +1,7 @@
 ---
 id: counter-input
 name: Counter input
-version: 1.0.0
+version: 1.0.1
 format: 2
 lifecycle: active
 tier: core
@@ -84,12 +84,13 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * B1: Pressing the plus button raises the value by one step.
 * B2: Pressing the minus button lowers the value by one step.
 * B3: Holding a button down, by pointer or keyboard, changes the value once, not repeatedly.
-* B4: The container is wide enough for the longest possible value and unit from the start.
+* B4: The container is at least wide enough for the longest possible value and unit from the start.
 * B5: The container doesn't change width as the value changes.
 * B6: When the value goes up, the old value slides out upwards and the new value follows from below.
 * B7: When the value goes down, the old value slides out downwards and the new value follows from above.
 * B8: A new press interrupts a slide that is still running.
 * B9: Under reduced motion, the value switches without sliding.
+* B10: On mobile, the container fills the available width.
 
 ## Content
 
@@ -143,7 +144,7 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 
 Messages from outside, such as "only 2 left", belong to the form or page around the component.
 
-The width in Figma is an example and not bound to a token, because code calculates it (B4).
+The width in Figma is an example and not bound to a token, because code sets it (B4, B10).
 
 ---
 
