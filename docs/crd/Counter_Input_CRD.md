@@ -1,7 +1,7 @@
 ---
 id: counter-input
 name: Counter input
-version: 0.3.0
+version: 0.4.0
 format: 2
 lifecycle: active
 tier: core
@@ -11,7 +11,7 @@ status:
   requirements: complete
   design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/Ax7dc182ta7Tu8msnNSpwV/CRD-DS-workflow-starter?node-id=2011-110
 docs_site:
 related_crds:
@@ -208,12 +208,16 @@ The width in Figma is an example and not bound to a token, because code calculat
 * Set a starting value most people would pick, such as 1 ticket instead of 0.
 * Choose a starting value and limits that the step reaches exactly, or people can't get to the limit (F12).
 * If a limit can change while the page is open, explain the change next to the counter input: the value moves on its own (F9).
+* Give counters stacked in one form the same width, set by the widest, so their buttons line up.
+* Use read-only when the value counts but can't be changed here, such as seats set by a plan. Use disabled when the field doesn't apply right now, such as extra beds in a room without space for them.
 
 **Content:**
 
 * Name the limit in the helper text, such as "10 per person at most". A disabled button (S2, S3) doesn't say why.
 * Keep the unit short: "kg", not "kilograms".
+* Show the unit only when it adds something the label doesn't say: "Length of stay: 3 nights", but not "Tickets: 2 tickets".
 
 ## Gotchas
 
+* Place it on white, such as a card. In Light, the container has the same grey as the page background and disappears there.
 * With no maximum set, the plus button stops at 99 (F7). A minimum of 99 or more needs its own maximum, or neither button works.
