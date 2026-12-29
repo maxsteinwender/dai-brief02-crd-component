@@ -1,7 +1,7 @@
 ---
 id: counter-input
 name: Counter input
-version: 0.2.4
+version: 0.2.5
 format: 2
 lifecycle: active
 tier: core
@@ -131,6 +131,7 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * **Keeping a value that a changed limit made invalid**: without an error state, nobody would see it is invalid
 * **Only units that never change, such as kg**: quantities like nights and tickets need singular and plural
 * **The unit at the edge, next to the plus button**: it reads as separate from the value
+* **Red minus and green plus buttons**: red also reads as an error in a form
 * **Negative numbers**: a quantity can't be negative
 
 ## Open questions
@@ -175,7 +176,9 @@ The width in Figma is an example and not bound to a token, because code calculat
 * 2026-12-29: New `input` set in the Component token tier, so counters match later form fields; the existing `control` set is built around checked and unchecked.
 * 2026-12-29: The value and unit use a font with equally wide digits, so the number stays calm while counting.
 * 2026-12-29: The old value slides out along with the new one (B6, B7), so the change reads like a counter wheel.
-* 2026-12-29: The minus button is red and the plus button green, each with its own tokens, so the colour shows the direction: red for less, green for more. The icons say the same without colour.
+* 2026-12-29: White buttons on a grey container, so the buttons stand out as the parts to press.
+* 2026-12-29: A disabled button loses its white fill and blends into the container (S2, S3), so a limit is easy to spot.
+* 2026-12-29: The container has its own tokens in the `input` set, because no existing background token gives this grey in both themes.
 * 2026-12-29: The helper text stays readable when disabled (S5), because it often says why.
 
 ---
