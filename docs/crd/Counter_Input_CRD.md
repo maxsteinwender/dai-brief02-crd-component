@@ -1,7 +1,7 @@
 ---
 id: counter-input
 name: Counter input
-version: 0.2.0
+version: 0.2.1
 format: 2
 lifecycle: requested
 tier: core
@@ -36,7 +36,7 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 
 **Out of scope:**
 
-* Exact or large values, such as prices, measurements or years: use Text input
+* Exact or large values, such as prices, exact measurements or years: use Text input
 * Numbers nobody calculates with, such as phone, card or order numbers: use Text input
 * An approximate value from a wide range, such as volume: use Slider
 * Progress through steps, such as step 2 of 4: use Stepper
@@ -53,55 +53,63 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 
 ## Functional requirements
 
-* F1: The value changes only through the minus and plus buttons; it can't be typed.
+* F1: People change the value only through the minus and plus buttons; it can't be typed.
 * F2: The value is never empty.
 * F3: The value is never below the minimum.
 * F4: The value is never above the maximum.
-* F5: The minimum is never below zero, and is zero unless set.
-* F6: With no starting value set, the value starts at the minimum.
-* F7: The step can be a whole or a decimal number, and is 1 unless set.
-* F8: The value sits between the buttons, minus first.
-* F9: There is one size.
-* F10: The maximum is 99 unless set.
-* F11: A step that would pass the minimum or maximum is not taken: with a maximum of 10 and a step of 3, the value ends at 9.
+* F5: The minimum is never below zero.
+* F6: The minimum is zero unless set.
+* F7: The maximum is 99 unless set, or the minimum if that is higher.
+* F8: With no starting value set, the value starts at the minimum.
+* F9: A value outside the limits, from a starting value or a changed limit, moves to the nearest limit.
+* F10: The step can be a whole or a decimal number.
+* F11: The step is 1 unless set.
+* F12: A step that would pass the minimum or maximum is not taken: with a minimum of 0, a maximum of 10 and a step of 3, the value ends at 9.
+* F13: The value sits between the buttons, minus first.
+* F14: There is one size.
 
 ## States
 
 * S1: The minus and plus buttons each have default, hover, pressed, focus and disabled states.
 * S2: The minus button is disabled when the value can't go lower.
 * S3: The plus button is disabled when the value can't go higher.
-* S4: In disabled, every part looks disabled.
-* S5: In disabled, the value can't change.
-* S6: In read-only, only the minus and plus buttons look disabled.
-* S7: In read-only, the value can't change.
+* S4: A button disabled at a limit still shows focus when it has it.
+* S5: When the whole counter input is disabled, every part looks disabled.
+* S6: When the whole counter input is disabled, the value can't change.
+* S7: In read-only, only the minus and plus buttons look disabled.
+* S8: In read-only, the value can't change.
 
 ## Behaviour
 
 * B1: Pressing the plus button raises the value by one step.
 * B2: Pressing the minus button lowers the value by one step.
-* B3: Holding a button down changes the value once, not repeatedly.
-* B4: The container is wide enough for the longest possible value and its unit from the start, and doesn't change width as the value changes.
-* B5: When the value goes up, the new value slides in upwards.
-* B6: When the value goes down, the new value slides in downwards.
-* B7: A new press interrupts a slide that is still running.
-* B8: Under reduced motion, the value switches without sliding.
+* B3: Holding a button down, by pointer or keyboard, changes the value once, not repeatedly.
+* B4: The container is wide enough for the longest possible value and unit from the start.
+* B5: The container doesn't change width as the value changes.
+* B6: When the value goes up, the new value slides in upwards.
+* B7: When the value goes down, the new value slides in downwards.
+* B8: A new press interrupts a slide that is still running.
+* B9: Under reduced motion, the value switches without sliding.
 
 ## Content
 
 * C1: The plus button's name is "Increase {label}", translated.
 * C2: The minus button's name is "Decrease {label}", translated.
-* C3: The value always shows as many decimal places as the step has, so a step of 0.5 shows 1.0, not 1.
+* C3: The value always shows as many decimal places as the step, minimum or starting value has, whichever has most, so a step of 0.5 shows 1.0, not 1.
 * C4: The decimal separator follows the page's language: 1.5 in English, 1,5 in German.
+* C5: The unit follows the value's singular or plural form in the page's language: 1 ticket, 2 tickets.
 
 ## Accessibility
 
-* A1: The minus and plus buttons are separate tab stops.
+* A1: The minus and plus buttons are separate tab stops, including at a limit, unless the counter input is disabled or read-only.
 * A2: The value is not focusable.
 * A3: When the value changes, the new value and unit are announced politely (`aria-live="polite"`), without the label.
-* A4: A button disabled at a limit sets `aria-disabled="true"` instead of the native `disabled`, so it keeps focus.
-* A5: Pressing a button disabled at a limit does nothing.
-* A6: The label names a `role="group"` around the container, as there is no native input to attach it to.
-* A7: In read-only, the minus and plus buttons are not tab stops.
+* A4: The value and unit describe the minus and plus buttons (`aria-describedby`), so the current value is heard on focus.
+* A5: A button disabled at a limit sets `aria-disabled="true"` instead of the native `disabled`, so it keeps focus.
+* A6: Pressing a button disabled at a limit does nothing.
+* A7: When the counter input is disabled or read-only, the minus and plus buttons use the native `disabled`, so Tab skips them.
+* A8: The label names a `role="group"` around the container, as there is no native input to attach it to.
+* A9: The helper text describes the same group (`aria-describedby`).
 
 ## Integration
 
@@ -120,6 +128,8 @@ Lets people adjust a small quantity up or down from a starting value, such as 2 
 * **Moving focus to the other button at a limit**: a repeated press would reverse the change
 * **A shorter last step to reach a limit exactly**: the value would leave the step pattern, which breaks quantities sold in packs
 * **Showing decimals only when needed**: the number would change length on every press
+* **Keeping a value that a changed limit made invalid**: without an error state, nobody would see it is invalid
+* **Only units that never change, such as kg**: quantities like nights and tickets need singular and plural
 * **Negative numbers**: a quantity can't be negative
 
 ## Open questions
@@ -143,12 +153,14 @@ Messages from outside, such as "only 2 left", belong to the form or page around 
 ## Design decisions
 
 * 2026-12-29: Optional unit, because one form can hold several counters with different units.
-* 2026-12-29: Decimal steps, because units make quantities like half a kilo normal.
-* 2026-12-29: Read-only keeps the buttons visible, so it's still recognisable as a counter that is locked for now.
-* 2026-12-29: The value slides, to show the direction of the change.
-* 2026-12-29: Fixed container width, so the plus button stays under the pointer during quick clicks.
-* 2026-12-29: The maximum has a default instead of being required, so the component works without setting a limit first.
+* 2026-12-29: Decimal steps (F10), because units make quantities like half a kilo normal.
+* 2026-12-29: Read-only keeps the buttons visible (S7), so it's still recognisable as a counter that is locked for now.
+* 2026-12-29: The value slides (B6, B7), to show the direction of the change.
+* 2026-12-29: Fixed container width (B5), so the plus button stays under the pointer during quick clicks.
+* 2026-12-29: The maximum has a default (F7), so the component works without setting a limit first.
 * 2026-12-29: Read-only buttons are skipped by Tab (A7), so long forms have no stops that do nothing.
+* 2026-12-29: An out-of-range value moves to the nearest limit (F9), because the component prevents errors instead of reporting them.
+* 2026-12-29: The unit has singular and plural forms (C5), so it always reads correctly, also when announced.
 * 2026-12-29: New `input` set in the Component token tier, so counters match later form fields; the existing `control` set is built around checked and unchecked.
 
 ---
@@ -176,6 +188,8 @@ Messages from outside, such as "only 2 left", belong to the form or page around 
 **Patterns:**
 
 * Set a starting value most people would pick, such as 1 ticket instead of 0.
+* Choose a starting value and limits that the step reaches exactly, or people can't get to the limit (F12).
+* If a limit can change while the page is open, explain the change next to the counter input: the value moves on its own (F9).
 
 **Content:**
 
@@ -183,3 +197,5 @@ Messages from outside, such as "only 2 left", belong to the form or page around 
 * Keep the unit short: "kg", not "kilograms".
 
 ## Gotchas
+
+* With no maximum set, the plus button stops at 99 (F7). A minimum of 99 or more needs its own maximum, or neither button works.
